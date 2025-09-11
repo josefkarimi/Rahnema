@@ -24,7 +24,7 @@ redis_app_cache_hit = Counter(
 redis_app_cache_miss = Counter(
     "redis_app_cache_miss",
     "Number of cache misses when getting items from Redis",
-    ["key"],
+    
 )
 
 request_count = Counter(
@@ -117,7 +117,7 @@ def get_item(key):
 
         if value is None:
             # Increment cache miss counter
-            redis_app_cache_miss.labels(key=key).inc()
+            redis_app_cache_miss.inc()
             return jsonify({"error": "Key not found"}), 404
 
         # Increment cache hit counter
