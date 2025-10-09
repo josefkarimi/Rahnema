@@ -1,0 +1,13 @@
+[project]
+name = "db-agent"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+# Runtime dependencies used by the project. Add SQLAlchemy and psycopg for Postgres usage.
+dependencies = [
+	"SQLAlchemy>=2.0",
+	"psycopg[binary]>=3.1"
+]
+optional-dependencies = { dev = ["Faker>=18.0.0"] }

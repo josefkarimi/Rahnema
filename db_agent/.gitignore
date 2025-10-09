@@ -1,0 +1,23 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Python
+pycache/
+*.pyc
+.env
+
+# Virtual env
+.venv/
+uv.lock
+
+# Docker
+postgres_data/
+qdrant_data/
