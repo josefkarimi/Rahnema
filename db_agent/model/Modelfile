@@ -1,0 +1,17 @@
+# Point to the downloaded weights file in the same directory
+FROM ./sqlcoder-7b-2.Q4_K_M.gguf
+
+# Define the prompt template for the model
+TEMPLATE """
+### Task
+Generate a SQL query to answer the following question.
+`{{ .Prompt }}`
+
+### Database Schema
+This query will run on a database whose schema is represented in this string:
+{{ .System }}
+
+### SQL
+Given the database schema, here is the SQL query that answers the question.
+```sql
+"""

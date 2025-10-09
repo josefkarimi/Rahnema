@@ -1,0 +1,5 @@
+db_agent/model/sqlcoder-7b-2.Q4_K_M.gguf
+db_agent/docker-compose.yml
+db_agent/ollama/ollama/models/blobs/sha256-ab3874dec74ea99f8ff3a01095243fa6dd15c8de80a668917cc3b564d8bb826a
+db_agent/ollama/ollama/models/blobs/sha256-80db8bfa811042b0f0c4b1321a72aa845041414ac60b16d8c9dd39edcc9da2e5
+db_agent/ollama/ollama/models/blobs/sha256-24db4060df592dec34db6a6c5b55be936dfd7b8a113c6c09b59bec8296d43351

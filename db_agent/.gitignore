@@ -21,3 +21,6 @@ uv.lock
 # Docker
 postgres_data/
 qdrant_data/
+
+#model 
+./models/sqlcoder-7b-2.Q4_K_M.gguf

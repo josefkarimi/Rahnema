@@ -4,10 +4,13 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = []
-# Runtime dependencies used by the project. Add SQLAlchemy and psycopg for Postgres usage.
 dependencies = [
 	"SQLAlchemy>=2.0",
-	"psycopg[binary]>=3.1"
+	"psycopg[binary]>=3.1",
+	"langchain>=0.0.450",
+	"ollama>=0.1.3",
+	"langchain-community>=0.0.9",
+	"requests>=2.31.0",
+	"langchain-ollama>=0.3.10",
 ]
 optional-dependencies = { dev = ["Faker>=18.0.0"] }

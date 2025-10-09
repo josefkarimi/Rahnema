@@ -23,15 +23,36 @@ services:
       - "6334:6334"
     volumes:
       - qdrant_data:/qdrant/storage
-
+  
   ollama:
-    image: ollama/ollama:latest
+    image: docker.io/ollama/ollama:latest
     container_name: ollama
-    restart: unless-stopped
+    pull_policy: always
+    tty: true
+    restart: always
     ports:
       - "11434:11434"
+    environment:
+      - OLLAMA_KEEP_ALIVE=24h
+      - OLLAMA_HOST=0.0.0.0
     volumes:
-      - ollama_data:/var/lib/ollama
+      - ./ollama/ollama:/root/.ollama
+      - ./model:/models/sqlcoder
+    entrypoint: >
+      bash -c "
+      ollama serve & 
+      sleep 5 && 
+      ollama create sqlcoder -f /models/sqlcoder/Modelfile &&
+      tail -f /dev/null
+      "
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:11434/api/version"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+   
+
+
 
 volumes:
   postgres_data:
